@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 법률 대리인</title>
+<meta name="claude:search" content="아파트 외벽·실리콘 코킹 누수 분쟁 사건 대시보드와 생활 법률 분쟁 상담을 겸한 개인 법률 대리인 앱. 쟁점별 주장 강도, 진행 단계, 관리사무소 통보문과 함께 대비하는 개인 법률 대리인 앱. 코킹 위치로 공용부분·전유부분을 판정하고, 법령 위계, 집합건물법·민법·형법 조문과 판례, 상대 주장별 반박, 증거 타임라인, 요청서·내용증명 초안, AI 법률 상담을 한곳에서 씁니다. 법률사무소 사건 파일처럼 생긴 도구입니다.">
+<meta name="theme-color" content="#5b1f2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="법률대리인"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1c1a1b,#efe9ea);--mut:light-dark(#5f585b,#b3aaad);--line:light-dark(#e4dfe0,#332c2f);--card:light-dark(#faf8f8,#1d191b);--brand:#5b1f2b;--brand2:light-dark(#f3e9eb,#2a1a1e);--acc:#0f8b8d;--ok:#1f7a4a;--warn:#b4232c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0 0 .5em}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:19px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.p{background:var(--brand);color:#fff;border-color:var(--brand)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:14px;font-weight:500;color:var(--mut);margin:12px 0 4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}.small{font-size:13px;color:var(--mut)}.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--brand2);color:var(--ink);margin:2px 4px 2px 0}
+.scroll{overflow-x:auto}a{color:var(--acc)}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--brand);color:#fff}header .wrap{padding-top:22px;padding-bottom:0}
+header h1{font-size:clamp(30px,4.6vw,48px);margin:0}header p{margin:6px 0 16px;color:#f0dfe2;max-width:62ch}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#f0dfe2;text-decoration:none;padding:12px 14px;border-radius:10px 10px 0 0;font-weight:500;font-size:15px}
+nav a.on{background:var(--bg);color:var(--ink)}
+.disc{background:var(--brand2);font-size:14px;padding:10px 0}
+</style>
+<header><div class="wrap">
+<h1>나의 법률 대리인</h1>
+<p>살면서 만나는 법률 분쟁을 물으면 판례로 바로 검토해 주는 나만의 법률 대시보드.</p>
+<nav id="nav"></nav></div></header>
+<div class="disc"><div class="wrap">법률 정보 도구예요. 소송·고소·합의 전에는 변호사나 대한법률구조공단(☎132)에 확인하세요.</div></div>
+
+<style>
+main{padding:22px 0 60px}.sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding-bottom:4px}.sub a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}.sub a.on{background:var(--brand);color:#fff;border-color:var(--brand)}section{display:none}section.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.opts{display:grid;gap:8px}.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 14px;min-height:auto;line-height:1.45}.opt.on{border-color:var(--brand);background:var(--brand2);font-weight:500}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px}
+.verdict{border-radius:16px;padding:22px;background:var(--brand);color:#fff}.verdict h3{font-size:clamp(22px,3vw,30px);margin-bottom:8px}.verdict .lv{font-size:14px;color:#f0dfe2}
+.verdict ul{margin:10px 0 0;padding-left:20px}.verdict li{margin:4px 0}
+.bld{display:block;width:100%;max-width:420px;margin:0 auto 6px}
+</style>
+<main class="wrap">
+<style>.hm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:900px){.hm{grid-template-columns:minmax(0,1fr)}}
+.askbox{background:var(--brand);color:#fff;border-radius:18px;padding:20px}.askbox h2{color:#fff;margin-bottom:10px}.askbox textarea{background:#fff;color:#1c1a1b;border:0;min-height:96px}
+.askbox .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}.askbox label{color:#f6e8eb;margin:0;display:flex;gap:6px;align-items:center;font-size:14px}.askbox input[type=checkbox]{width:20px;min-height:20px}
+.askbox button.p{background:#fff;color:var(--brand);font-weight:700}.askbox #stop{background:transparent;color:#fff;border-color:#f0dfe2}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.chips button{flex:none;min-height:38px;font-size:14px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3);border-radius:99px}
+.chat{display:grid;gap:10px;margin:14px 0}.m{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.m.me{background:var(--brand2);margin-left:12%}.m .who{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.srcs a{display:block;font-size:14px;margin-top:2px}
+.cc{border-radius:16px;border:2px solid var(--brand);padding:16px;background:var(--card);text-decoration:none;color:inherit;display:block}.cc .k{font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:6px;padding:2px 8px;display:inline-block}
+.prog{height:8px;border-radius:4px;background:var(--line);margin:10px 0 4px}.prog i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.side h3{margin-top:18px}.ql a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.ql small{color:var(--mut)}
+.tel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tel div{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}.tel b{display:block;font-size:20px}</style>
+<section id="home">
+<div class="hm">
+<div>
+<div class="askbox">
+<h2>어떤 분쟁이든 물어보세요</h2>
+<label for="ask" style="position:absolute;left:-9999px">질문</label>
+<textarea id="ask" placeholder="예: 전세 만기인데 집주인이 보증금을 안 돌려줘요. 어떻게 해야 하나요?"></textarea>
+<div class="chips" id="quick"></div>
+<div class="row"><button class="p" id="send" type="button">판례로 검토</button><button id="stop" type="button" hidden>중지</button>
+<label><input type="checkbox" id="web" checked> 최신 판례 검색</label><label><input type="checkbox" id="mine"> 내 외벽 사건 기록 반영</label></div>
+<div class="small" id="aiMsg" style="color:#f6e8eb;margin-top:6px"></div>
+</div>
+<div class="chat" id="chat"></div>
+</div>
+<div class="side">
+<h3 style="margin-top:0">진행 중인 사건</h3>
+<a class="cc" href="#dash" id="caseCard"></a>
+<h3>최근 상담</h3><div class="ql" id="recent"></div><a href="#history" class="small">상담 기록 전체 보기</a>
+<h3>무료로 도움받는 곳</h3>
+<div class="tel"><div><b>132</b>대한법률구조공단</div><div><b>1372</b>소비자상담센터</div><div><b>110</b>정부민원안내</div><div><b>1350</b>고용노동부</div></div>
+</div>
+</div>
+</section>
+<style>.hl{display:grid;gap:10px}.hl details{border:1px solid var(--line);border-radius:14px;background:var(--card)}.hl summary{cursor:pointer;padding:14px 16px;font-weight:700}.hl .bd{padding:0 16px 16px}</style>
+<section id="history">
+<h2>상담 기록</h2>
+<p class="small" id="histState">질문과 답이 자동으로 저장돼요.</p>
+<input id="hq" placeholder="기록에서 찾기" aria-label="상담 기록 검색" style="max-width:520px">
+<div class="hl" id="histList" style="margin-top:12px"></div>
+</section>
+
+<style>.dh{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:860px){.dh{grid-template-columns:minmax(0,1fr)}}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.kpi div{background:var(--brand);color:#fff;border-radius:14px;padding:14px}.kpi b{display:block;font-family:"Noto Serif KR",serif;font-size:clamp(22px,3vw,30px);line-height:1.1}.kpi span{font-size:13px;color:#f0dfe2}
+@media(max-width:520px){.kpi div{padding:10px}.kpi b{font-size:19px}.kpi span{font-size:12px}}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:6px}.steps li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.steps input{width:22px;min-height:22px;margin-top:2px;flex:none}.steps li.done{opacity:.6}.steps li.done span{text-decoration:line-through}.steps li.now{border-color:var(--acc);border-width:2px}
+.iss{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);margin-bottom:10px}.iss .them{font-weight:700}.iss .them::before{content:"관리사무소 ";color:var(--warn);font-size:13px}
+.str{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}.str i{display:block;height:8px;border-radius:4px;background:var(--acc)}.str .bg{flex:1;max-width:160px;height:8px;border-radius:4px;background:var(--line)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photos img{width:100%;border-radius:12px;display:block}
+.note{border-left:4px solid var(--warn);padding:10px 14px;background:var(--brand2);border-radius:0 10px 10px 0;margin:10px 0;font-size:15px}</style>
+<section id="dash">
+<div class="small">사건 대시보드 · 2026년 12월 기준</div>
+<h2>25층 외벽 코킹은 관리사무소가 고쳐야 한다는 쪽이 더 강해요</h2>
+<p>외벽 콘크리트와 관리주체의 보수 의무는 법과 판례가 분명히 내 편이에요. 다만 '창틀과 외벽 사이 코킹'이 창호(전유)의 일부냐는 다툼이 남아 있어서, <b>관리규약 별표의 정확한 문구</b>와 <b>준공 원형 샷시라는 증거</b>가 승부처예요.</p>
+<div class="kpi"><div><b>25층</b><span>내 세대 · 최상층</span></div><div><b>24층</b><span>누수 피해 세대</span></div><div><b>관리사무소</b><span>실제 상대방</span></div></div>
+<div class="dh">
+<div>
+<h3>쟁점별 판단</h3>
+<div id="issList"></div>
+<p class="small">증거 사진은 공개 사이트에 올리지 않았어요. 원본은 휴대폰에 보관하세요.</p>
+</div>
+<div>
+<h3>진행 단계</h3>
+<ol class="steps" id="steps"></ol>
+<p class="small">체크하면 저장돼요.</p>
+<div class="panel" style="margin-top:14px">
+<h3>관리사무소 통보문</h3>
+<p class="small">PDF 7항 문구를 정확성 기준으로 다듬은 판이에요. 문자·공식 민원 앱으로 사진 2장과 함께 보내 기록을 남기세요.</p>
+<div class="doc" id="notice" style="max-height:340px;overflow:auto"></div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="p" id="noticeCopy" type="button">통보문 복사</button><span class="small" id="noticeMsg" style="align-self:center"></span></div>
+</div>
+<div class="panel" style="margin-top:14px">
+<h3>PDF 검토 메모: 고쳐 쓴 곳</h3>
+<div class="note">"외부 코킹은 100% 공용부분"은 단정이 지나쳐요. 관리규약에 따라 발코니 창을 전유부분으로 본 판결(서울고법 2016나2030355)이 있어서, 관리사무소가 "코킹은 샷시의 일부"라고 맞설 수 있어요. 통보문에서는 "외벽과의 접합부로서 외벽 방수 기능을 하는 부분"이라고 썼어요.</div>
+<div class="note">중대재해·산업안전보건법 책임은 주로 사업주를 대상으로 해서, 개인 세대가 자기 집 보수를 맡긴 경우에 그대로 적용될지는 확실하지 않아요. 통보문에서는 "안전사고 시 민사 책임 위험"으로 낮춰 썼어요. 개인 발주가 위험하다는 결론은 그대로예요(민법 제757조: 도급·지시에 중대한 과실이 있으면 도급인도 책임).</div>
+<div class="note">하자담보기간(5년)이 끝나도 공용부분은 공용부분이라는 설명, 공동주택관리법 제63조 제1항 제1호(관리주체의 공용부분 유지·보수 및 안전관리)는 정확해요.</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="analyze">
+<h2>문제의 코킹은 누구 책임일까</h2>
+<p class="small" style="margin-top:-4px">그림에서 코킹 위치를 고르고 아래 질문에 답하면, 공용부분·전유부분 판단과 근거가 바로 나와요.</p>
+<div class="hero">
+<div class="panel">
+<svg class="bld" viewBox="0 0 420 300" role="img" aria-label="외벽과 창호 단면도: 위층 세대, 아래층 세대, 창틀, 코킹 위치 A·B·C">
+<rect x="0" y="0" width="420" height="300" fill="none"/>
+<rect x="40" y="20" width="120" height="270" fill="#b9b1a9"/><text x="100" y="40" text-anchor="middle" font-size="13" fill="#222">외벽(콘크리트)</text>
+<rect x="160" y="20" width="230" height="125" fill="#efe6d8"/><text x="275" y="45" text-anchor="middle" font-size="14" fill="#333">위층 세대 (실내)</text>
+<rect x="160" y="160" width="230" height="130" fill="#e3ecef"/><text x="275" y="280" text-anchor="middle" font-size="14" fill="#333">아래층 세대 (실내)</text>
+<rect x="160" y="145" width="230" height="15" fill="#8d847c"/><text x="380" y="157" text-anchor="end" font-size="11" fill="#fff">슬래브</text>
+<rect x="128" y="70" width="40" height="60" fill="#5f6b73"/><rect x="134" y="76" width="28" height="48" fill="#bfe3f0"/><text x="148" y="66" text-anchor="middle" font-size="12" fill="#222">창틀</text>
+<rect x="128" y="195" width="40" height="60" fill="#5f6b73"/><rect x="134" y="201" width="28" height="48" fill="#bfe3f0"/>
+<g id="mk"></g>
+<text x="12" y="296" font-size="12" fill="#777">바깥</text>
+</svg>
+<div class="opts" id="locOpts"></div>
+<div id="qs"></div>
+</div>
+<div><div class="verdict" id="verdict"></div><div class="panel" style="margin-top:14px" id="vbasis"></div></div>
+</div>
+</section>
+
+<style>.ladder{display:grid;gap:8px;margin-top:10px}.rung{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rung .lv{font-family:"Noto Serif KR",serif;font-weight:800;font-size:18px;color:var(--brand)}:root[data-theme=dark] .rung .lv{color:#e7a9b4}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rung .lv{color:#e7a9b4}}
+@media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr)}}.bar{height:6px;border-radius:3px;background:var(--brand);margin-top:6px}</style>
+<section id="ladder">
+<h2>규정끼리 부딪히면 위의 것이 이겨요</h2>
+<p>아파트 관리규약은 법령 아래에 있어서, 법령과 다르게 정한 부분은 효력이 없어요. 상대가 "관리규약에 그렇게 돼 있다"고 하면 먼저 그 조항이 위 단계와 맞는지 보세요.</p>
+<div class="ladder" id="ladderList"></div>
+<p class="small">흔한 오해: 시·도의 '관리규약 준칙'은 지방의회가 만드는 조례가 아니라 시·도지사가 정하는 기준이에요. 각 아파트는 이 준칙을 참고해 자기 관리규약을 만들어요.</p>
+</section>
+
+<style>.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}.lc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}.lc h3{font-size:17px;margin-bottom:4px}.lc .k{font-size:13px;color:var(--acc);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filters button.on{background:var(--brand);color:#fff}</style>
+<section id="library">
+<h2>법령·판례 라이브러리</h2>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:520px"><input id="q" placeholder="찾기: 외벽, 추정, 재물손괴, 관리규약…" aria-label="라이브러리 검색"></div>
+<div class="filters" id="filters"></div>
+<div class="lib" id="libList"></div>
+<p class="small">원문 확인: 법령은 국가법령정보센터(law.go.kr), 판례는 대법원 종합법률정보(glaw.scourt.go.kr)에서 사건번호로 검색하세요. 하급심 판결은 확정 여부를 따로 확인해야 해요.</p>
+</section>
+
+<style>.rb{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card)}.rb summary{cursor:pointer;padding:16px;font-weight:700;list-style:none;display:flex;gap:10px}.rb summary::before{content:"상대";flex:none;font-size:12px;background:var(--warn);color:#fff;border-radius:6px;padding:2px 7px;height:fit-content}
+.rb .bd{padding:0 16px 16px}.rb .say{border-left:4px solid var(--acc);padding:8px 12px;background:var(--bg);border-radius:0 8px 8px 0;margin:8px 0}.rb .care{color:var(--warn);font-size:14px}</style>
+<section id="rebut">
+<h2>상대가 이렇게 말하면, 이렇게 답해요</h2>
+<p>말로 다툴 때 쓸 첫 문장과 근거예요. 녹음·문자로 남는 자리에서는 단정하지 말고 "확인해 보자"는 태도가 나중에 유리해요.</p>
+<div id="rbList"></div>
+<div class="panel" style="margin-top:16px"><h3>내가 조심할 일</h3><ul id="careList"></ul></div>
+</section>
+
+<style>.tl{display:grid;gap:8px}.ti{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}.ti .d{font-weight:700}.ti .t{font-size:12px;color:#fff;background:var(--acc);border-radius:6px;padding:1px 7px;margin-right:6px}
+@media(max-width:600px){.ti{grid-template-columns:minmax(0,1fr)}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="case">
+<h2>내 사건 기록</h2>
+<p class="small" id="saveState">저장 위치를 확인하는 중…</p>
+<div class="panel">
+<h3>사실관계</h3>
+<div class="g2">
+<div><label for="c_apt">아파트·동호수(내 집)</label><input id="c_apt" data-f="apt" placeholder="예: ○○아파트 101동 502호"></div>
+<div><label for="c_other">상대 세대</label><input id="c_other" data-f="other" placeholder="예: 아래층 402호"></div>
+<div><label for="c_built">사용검사(준공) 연도</label><input id="c_built" data-f="built" inputmode="numeric" placeholder="예: 2009"></div>
+<div><label for="c_units">단지 세대수</label><input id="c_units" data-f="units" inputmode="numeric" placeholder="예: 620"></div>
+<div><label for="c_role">나의 처지</label><select id="c_role" data-f="role"><option value="">선택</option><option>상대가 나에게 책임을 묻는 중</option><option>내가 상대에게 책임을 묻는 중</option><option>서로 상대 탓을 하는 중</option></select></div>
+<div><label for="c_city">시·도(관리규약 준칙 기준)</label><input id="c_city" data-f="city" placeholder="예: 서울특별시"></div>
+</div>
+<label for="c_facts">무슨 일이 있었나요 (시간 순서로)</label><textarea id="c_facts" data-f="facts" placeholder="예: 3월 장마 때 아래층 천장에 물자국. 아래층은 우리 집 창틀 외부 코킹 때문이라며 수리비를 요구. 관리사무소는 세대 간 문제라며 개입 거부…"></textarea>
+<label for="c_claim">상대의 주장</label><textarea id="c_claim" data-f="claim" style="min-height:80px"></textarea>
+<label for="c_rule">우리 아파트 관리규약 관련 조항(있으면 그대로 옮겨 적기)</label><textarea id="c_rule" data-f="rule" style="min-height:80px" placeholder="예: 제○조 창(발코니 창 포함)은 전유부분으로 한다…"></textarea>
+<label for="c_goal">내가 원하는 결과</label><input id="c_goal" data-f="goal" placeholder="예: 관리주체가 외벽 코킹을 보수하고, 나는 배상 책임이 없음을 확인">
+</div>
+<div class="panel" style="margin-top:16px">
+<h3>증거·타임라인</h3>
+<p class="small">사진·녹음 원본은 휴대폰에 그대로 두고(편집하지 말고), 여기에는 무엇이 언제 어디 있는지 목록을 남겨요.</p>
+<div class="g2">
+<div><label for="e_date">날짜</label><input id="e_date" type="date"></div>
+<div><label for="e_type">종류</label><select id="e_type"><option>사진</option><option>영상</option><option>녹음</option><option>문자·카톡</option><option>관리사무소 기록</option><option>업체 견적·소견</option><option>공문·내용증명</option><option>기타</option></select></div>
+</div>
+<label for="e_desc">내용</label><input id="e_desc" placeholder="예: 비 온 다음 날 아래층 천장 물자국, 외벽 코킹 들뜸 근접 촬영">
+<label for="e_where">원본 위치</label><input id="e_where" placeholder="예: 휴대폰 사진첩 '누수' 앨범">
+<div style="margin-top:12px"><button class="p" id="e_add" type="button">기록 추가</button></div>
+<div class="tl" id="tl" style="margin-top:14px"></div>
+</div>
+</section>
+
+<style>.dk{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.dk button.on{background:var(--brand);color:#fff}.doc{white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);font-size:15px}</style>
+<section id="docs">
+<h2>서면 초안</h2>
+<p>'내 사건 기록'에 적은 내용이 자동으로 들어가요. 복사한 뒤 빈칸과 사실관계를 꼭 다시 확인하세요.</p>
+<div class="dk" id="dk"></div>
+<div class="doc" id="docOut"></div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="p" id="docCopy" type="button">복사</button><span class="small" id="docMsg" style="align-self:center"></span></div>
+</section>
+
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS=[['home','홈'],['dash','외벽 코킹 사건'],['library','판례·법령'],['history','상담 기록']];
+const SUB=[['dash','대시보드'],['analyze','공용·전유 판정'],['rebut','반박 카드'],['case','사건 기록'],['docs','서면 초안']];
+$('#nav').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" data-k="${k}">${n}</a>`).join('');
+document.querySelectorAll('main section').forEach(sec=>{if(SUB.some(x=>x[0]===sec.id)){const d=document.createElement('div');d.className='sub';d.innerHTML=SUB.map(([k,n])=>`<a href="#${k}" class="${k===sec.id?'on':''}">${n}</a>`).join('');sec.prepend(d)}if(sec.id==='ladder'||sec.id==='library'){const d=document.createElement('div');d.className='sub';d.innerHTML=`<a href="#library" class="${sec.id==='library'?'on':''}">라이브러리</a><a href="#ladder" class="${sec.id==='ladder'?'on':''}">법령 위계</a>`;sec.prepend(d)}});
+function route(){const k=(location.hash||'#home').slice(1);const ids=[...document.querySelectorAll('main section')].map(x=>x.id);const ok=ids.includes(k)?k:'home';document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===ok));const top=SUB.some(x=>x[0]===ok)?'dash':ok==='ladder'?'library':ok;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===top));if(ok==='docs')renderDoc();if(ok==='home'&&typeof renderCaseCard==='function')renderCaseCard();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- 법령·판례 ---------- */
+const LIB=[
+{c:'집합건물법',t:'제3조 공용부분',k:'공용·전유 구분',s:'전유부분 외의 건물부분, 전유부분에 속하지 않는 건물의 부속물 등은 공용부분이에요. 외벽·기둥·지붕 같은 구조부는 원칙적으로 공용부분이에요.',u:'https://www.law.go.kr/법령/집합건물의소유및관리에관한법률'},
+{c:'집합건물법',t:'제5조 구분소유자의 권리·의무',k:'공동이익·사용청구',s:'건물 보존에 해롭거나 공동의 이익에 어긋나는 행위는 금지돼요. 또 자기 집을 보존·개량하는 데 필요한 범위에서는 다른 세대 전유부분이나 공용부분을 사용하게 해 달라고 청구할 수 있어요(점검·보수 출입 문제).',u:'https://www.law.go.kr/법령/집합건물의소유및관리에관한법률'},
+{c:'집합건물법',t:'제6조 설치·보존상 흠의 추정',k:'원인 불명이면 공용부분',s:'건물의 설치·보존상 흠으로 다른 사람에게 손해가 났는데 그 흠이 어디 있는지 모르면, 공용부분에 있는 것으로 추정해요. 누수 원인이 끝내 특정되지 않으면 세대가 아니라 관리 쪽으로 무게가 실려요.',u:'https://www.lawtalk.co.kr/posts/164868'},
+{c:'집합건물법',t:'제10조·제12조 공용부분의 귀속과 지분',k:'공용부분은 모두의 것',s:'공용부분은 구분소유자 전원의 공유이고, 지분은 전유부분 면적 비율을 따라요. 한 세대가 마음대로 쓰거나 바꿀 수 없어요.',u:'https://www.law.go.kr/법령/집합건물의소유및관리에관한법률'},
+{c:'집합건물법',t:'제15조·제16조 공용부분의 변경·관리',k:'변경은 결의, 보존행위는 각자',s:'공용부분을 바꾸려면 집회 결의가 필요하고, 관리는 통상 과반수 결의로 해요. 다만 보존행위(망가지지 않게 지키는 일)는 각 공유자가 할 수 있어요. 대법원은 2011다12163에서 이 단서의 취지를 다뤘어요.',u:'https://www.law.go.kr/법령/집합건물의소유및관리에관한법률'},
+{c:'공동주택관리법',t:'제18조 관리규약, 시행령 제19조 준칙',k:'규약의 근거와 한계',s:'시·도지사는 관리규약 준칙을 정하고, 각 아파트는 이를 참고해 관리규약을 만들어요. 준칙에는 관리주체가 동의해야 하는 행위의 기준도 들어가요. 서울시 준칙은 관리규약이 법령에 어긋나게 정한 부분은 효력이 없다고 적고 있어요.',u:'https://openapt.seoul.go.kr/include/mngAgreeInfo.html'},
+{c:'공동주택관리법',t:'제37조 하자보수, 제39조 하자심사·분쟁조정위원회',k:'시공사 하자',s:'담보책임기간 안의 하자는 사업주체(시공사)가 보수해요. 외벽 방수 하자는 사용검사일부터 5년, 주요구조부 결함은 10년이 기준으로 소개돼요. 하자 분쟁은 국토부 하자심사·분쟁조정위원회(adc.go.kr)가 다뤄요.',u:'https://www.easylaw.go.kr/CSA/template/hwp/csm/1222/3-2-1-7/parsed/content.view.html'},
+{c:'공동주택관리법',t:'제71조 공동주택관리 분쟁조정위원회',k:'소송 전 조정',s:'공용부분 유지·보수 분쟁은 시·군·구 지방 분쟁조정위원회(500세대 미만)나 국토부 중앙 분쟁조정위원회(500세대 이상 등)에 조정을 신청할 수 있어요. 하자담보 분쟁은 제외돼요.',u:'https://www.easylaw.go.kr/CSA/template/hwp/csm/1409/2-1-1-5/parsed/content.view.html'},
+{c:'민법',t:'제750조 불법행위',k:'배상 요건',s:'배상을 받으려면 고의·과실, 위법한 행위, 손해, 인과관계를 청구하는 쪽이 입증해야 해요. "당신 코킹 때문"이라는 말만으로는 부족하고 원인 입증이 필요해요.',u:'https://www.law.go.kr/법령/민법'},
+{c:'민법',t:'제758조 공작물의 점유자·소유자 책임',k:'관리 소홀 책임',s:'공작물의 설치·보존상 하자로 손해가 나면 점유자가, 점유자가 주의를 다했으면 소유자가 배상해요. 외벽 균열 누수 사건에서 입주자대표회의에 이 조항으로 배상과 보수공사를 명한 판결이 있어요.',u:'https://www.lawtalk.co.kr/posts/178001'},
+{c:'민법',t:'제214조 방해제거·예방청구, 제265조 공유물 보존',k:'원상회복 요구',s:'소유권을 방해받으면 방해 제거와 예방을 청구할 수 있어요. 공유물의 보존행위는 공유자 각자가 할 수 있어요.',u:'https://www.law.go.kr/법령/민법'},
+{c:'형법',t:'제366조 재물손괴',k:'직접 뜯으면 위험',s:'남의 재물을 손괴하거나 효용을 해치면 처벌돼요(3년 이하 징역 또는 700만 원 이하 벌금). 공용부분인 외벽이나 남의 창호 코킹을 허락 없이 뜯거나 덧바르는 것도 문제될 수 있어요.',u:'https://www.law.go.kr/법령/형법'},
+{c:'형법',t:'제20조 정당행위',k:'자력구제의 한계',s:'다른 법적 수단(조정·가처분·소송)이 있으면 스스로 시설물을 없앤 행위는 정당행위로 인정받기 어려워요.',u:'https://www.lawtalk.co.kr/case-lenses/43600'},
+{c:'형법',t:'제319조 주거침입, 제283조 협박, 제307조·제311조 명예훼손·모욕',k:'다툼 중 조심',s:'허락 없이 상대 집·발코니에 들어가거나, 위협하는 말, 단지 게시판·단톡방에 상대를 공개 비난하는 글은 오히려 내가 고소당할 수 있어요.',u:'https://www.law.go.kr/법령/형법'},
+{c:'판례',t:'대법원 2011. 4. 28. 선고 2011다12163',k:'외벽 바깥쪽 면 = 공용부분',s:'집합건물 외벽 바깥쪽 면은 공용부분이라고 봤어요. 관리단은 따로 조직하지 않아도 당연히 성립하고, 공유자가 외벽에 무단 설치된 간판 철거를 구하는 것은 권리남용이 아니라고 했어요.',u:'https://scourt.go.kr/supreme/news/NewsViewAction2.work?gubun=4&seqnum=3165'},
+{c:'판례',t:'대법원 2024. 3. 12. 선고 2021두58998',k:'내력벽·외벽 일체',s:'베란다를 떠받치던 벽체 해체가 문제된 사건이에요. 판결은 2011다12163을 원용해 외벽 바깥쪽 면도 외벽과 일체를 이루는 공용부분이라고 짚었어요.',u:'https://www.scourt.go.kr/sjudge/1711097326124_174846.pdf'},
+{c:'판례',t:'서울고법 2016나2030355',k:'창은 전유, 난간은 공용',s:'관리규약에 발코니 창은 전유부분, 외벽에 붙은 난간은 공용부분으로 돼 있던 사건이에요. 법원은 발코니 창까지의 내부는 전유부분, 난간은 외벽의 일부로 공용부분이라고 봤어요. 창호 자체는 전유로 볼 여지가 크다는 점에서 나에게 불리할 수도 있는 판결이에요.',u:'https://www.lawtimes.co.kr/news/articleView.html?idxno=107816'},
+{c:'판례',t:'서울중앙지법 2012가단180450',k:'세대를 지나도 공용',s:'발코니를 통과하는 우수관도 본래 역할이 건물 전체 배수라면 공용부분이라고 봤어요. 다만 건물 노후 등을 이유로 입주자대표회의 책임을 50%로 제한했어요.',u:'https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=70204'},
+{c:'판례',t:'수원지법 2025가합11544',k:'외벽 균열 누수 → 입대의 책임',s:'외벽(측벽)은 공용부분이고 관리책임은 입주자대표회의에 있다고 보고, 감정 결과를 근거로 원상회복비 배상과 외벽 균열 보수공사 이행을 명했어요.',u:'https://www.lawtalk.co.kr/posts/159626'},
+{c:'판례',t:'서울고법 2023나2032335',k:'공용부분 사유화 불가',s:'1층 세대가 베란다 앞 정원을 울타리·데크로 독점한 사건에서, 전체공용부분이라며 철거를 명했어요. 공용부분을 한 세대 것처럼 쓰는 주장에 반박할 때 써요.',u:'https://www.lawtimes.co.kr/news/197492'},
+{c:'판례',t:'춘천지법 2023노265',k:'이웃 외벽 훼손 = 재물손괴',s:'이웃 갈등 끝에 남의 건물 외벽에 시멘트 반죽을 뿌린 사람에게 벌금 400만 원이 유지됐어요. 법원은 미관 훼손도 재물의 효용을 해친 것으로 봤어요.',u:'https://www.lawtalk.co.kr/case-lenses/43600'},
+{c:'판례',t:'수원지법 2020고단6856',k:'내 손으로 치우면 유죄',s:'통행을 막는 설치물을 이웃들이 직접 제거한 사건에서, 가처분 등 다른 법적 수단이 있었다며 정당행위를 인정하지 않고 재물손괴로 처벌했어요.',u:'https://www.lawtalk.co.kr/case-lenses/43910'}
+];
+const CATS=['전체','집합건물법','공동주택관리법','민법','형법','판례'];let cat='전체';
+$('#filters').innerHTML=CATS.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+function renderLib(){const q=$('#q').value.trim();document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+ $('#libList').innerHTML=LIB.filter(x=>(cat==='전체'||x.c===cat)&&(!q||(x.t+x.k+x.s+x.c).includes(q))).map(x=>`<article class="lc"><div class="k">${esc(x.c)} · ${esc(x.k)}</div><h3>${esc(x.t)}</h3><p style="margin:6px 0 8px">${esc(x.s)}</p><a href="${esc(x.u)}" target="_blank" rel="noopener">원문·출처 보기</a></article>`).join('')||'<p class="small">찾는 내용이 없어요.</p>'}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;renderLib()}});$('#q').addEventListener('input',renderLib);
+
+/* ---------- 법령 위계 ---------- */
+const LAD=[['헌법','재산권 보장(제23조). 모든 규범의 꼭대기.'],['법률','민법·형법·집합건물법·공동주택관리법. 공용부분의 정의, 배상 요건, 범죄 성립을 정해요.'],['시행령·시행규칙','공동주택관리법 시행령 제19조(관리규약 준칙에 담을 사항) 등. 법률이 맡긴 세부 내용.'],['조례·시도 준칙','구·시 분쟁조정위원회 조례, 시·도지사의 관리규약 준칙. 지역 기준이지만 법령을 넘을 수 없어요.'],['우리 아파트 관리규약','입주자들이 정한 자치규약. 법령에 어긋나는 부분은 효력이 없어요.'],['입대의 의결·관리사무소 안내','규약 아래에서 이뤄지는 결정과 안내. "관리소에서 세대 책임이라더라"는 법적 판단이 아니에요.']];
+$('#ladderList').innerHTML=LAD.map(([a,b],i)=>`<div class="rung"><div><div class="lv">${a}</div><div class="bar" style="width:${100-i*15}%"></div></div><div>${b}</div></div>`).join('');
+
+/* ---------- 공용·전유 판정 ---------- */
+const LOC={A:{n:'창틀 바깥쪽과 외벽 사이 코킹',x:118,y:100},B:{n:'창유리·창틀 안쪽(실내 쪽) 실리콘',x:176,y:100},C:{n:'외벽 균열·줄눈·이음부 코킹',x:60,y:160}};
+const Q=[['rule','관리규약에 창(창호)을 전유부분으로 정한 조항이 있나요?',['있음','없음','모름']],['who','문제의 코킹을 누가 시공했나요?',['준공 당시 시공사','관리주체가 일괄 보수','어느 세대가 개별 시공','모름']],['cause','누수 원인이 감정·전문 업체 소견으로 특정됐나요?',['특정됨(그 코킹)','다른 곳으로 특정','특정 안 됨']]];
+let st={loc:'A',rule:'모름',who:'준공 당시 시공사',cause:'특정 안 됨'};
+$('#locOpts').innerHTML=Object.entries(LOC).map(([k,v])=>`<button type="button" class="opt" data-l="${k}"><b>${k}</b><span>${v.n}</span></button>`).join('');
+$('#qs').innerHTML=Q.map(([k,t,o])=>`<label for="q_${k}">${t}</label><select id="q_${k}" data-q="${k}">${o.map(x=>`<option>${x}</option>`).join('')}</select>`).join('');
+$('#locOpts').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){st.loc=b.dataset.l;judge()}});
+$('#qs').addEventListener('change',e=>{const s=e.target.closest('[data-q]');if(s){st[s.dataset.q]=s.value;judge()}});
+function judge(){
+ $('#mk').innerHTML=Object.entries(LOC).map(([k,v])=>`<g><circle cx="${v.x}" cy="${v.y}" r="${st.loc===k?15:12}" fill="${st.loc===k?'#5b1f2b':'#ffffff'}" stroke="#5b1f2b" stroke-width="3"/><text x="${v.x}" y="${v.y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${st.loc===k?'#fff':'#5b1f2b'}">${k}</text></g>`).join('');
+ document.querySelectorAll('#locOpts .opt').forEach(b=>b.classList.toggle('on',b.dataset.l===st.loc));
+ let h,lv,pts=[],basis=[];
+ if(st.loc==='C'){h='공용부분일 가능성이 매우 높아요';lv='외벽 자체의 하자 → 관리주체(입주자대표회의) 또는 하자기간 내면 시공사';pts=['외벽 바깥쪽 면은 공용부분이라는 대법원 판례가 있어요.','외벽 균열 누수에서 입주자대표회의에 배상·보수를 명한 판결이 있어요.','세대가 아니라 관리사무소에 서면으로 보수를 요청하는 것이 첫 단계예요.'];basis=['2011다12163','2025가합11544','제3조 공용부분','제758조'];}
+ else if(st.loc==='B'){h='전유부분으로 볼 여지가 커요';lv='창호 자체의 부속 → 원칙적으로 그 세대 부담';pts=['관리규약에서 창을 전유부분으로 정하는 경우가 많고, 이를 따른 판결이 있어요.','다만 누수가 정말 이 실리콘 때문인지는 상대가 입증해야 해요.','원인이 특정되지 않으면 집합건물법 제6조로 공용부분 쪽 흠으로 추정돼요.'];basis=['2016나2030355','제750조','제6조'];}
+ else{h=st.rule==='있음'?'다툼 여지가 큰 경계 영역이에요(내게 불리한 요소 있음)':'다툼 여지가 큰 경계 영역이에요(공용부분 주장 가능)';lv='창틀과 외벽의 접합부 → 관리규약 문언과 시공 주체가 승부처';
+  pts=['외벽 바깥쪽 면은 공용부분이라는 판례를 근거로 "외벽 방수의 일부"라고 주장할 수 있어요.',st.rule==='있음'?'관리규약이 창호를 전유로 정했다면, 상대는 창틀 코킹도 창호의 일부라고 맞설 거예요. 규약 문언이 "창"인지 "창틀 주변 마감"까지인지 꼭 확인하세요.':'관리규약에 창호를 전유로 정한 조항이 없다면 공용부분 주장에 힘이 실려요.','누수 원인이 특정되지 않으면 집합건물법 제6조로 공용부분 쪽 흠으로 추정돼요.'];basis=['2011다12163','2016나2030355','제6조','관리규약 확인'];}
+ if(st.who==='준공 당시 시공사')pts.push('준공 당시 시공된 외부 코킹은 건물 외피 방수의 일부라는 주장에 유리해요. 하자담보기간 안이면 시공사 책임도 검토하세요.');
+ if(st.who==='관리주체가 일괄 보수')pts.push('관리주체가 과거에 일괄 보수했다면, 스스로 공용 관리 대상으로 취급해 왔다는 정황이 돼요. 그 공사 기록(장기수선계획·공사 공고)을 확보하세요.');
+ if(st.who==='어느 세대가 개별 시공')pts.push('개별 세대가 따로 시공했다면 그 시공 부분의 하자는 시공한 세대 책임이라는 주장이 나올 수 있어요. 누가 언제 시공했는지 기록을 확보하세요.');
+ if(st.cause==='특정 안 됨')pts.push('원인 미특정 상태에서 수리비를 먼저 내지 마세요. 감정이나 공동 누수 탐지를 제안하는 편이 안전해요.');
+ if(st.cause==='다른 곳으로 특정')pts.push('원인이 다른 곳으로 특정됐다면 그 자료가 가장 강한 방어 증거예요. 사본을 확보해 두세요.');
+ if(st.cause==='특정됨(그 코킹)')pts.push('원인이 그 코킹으로 특정됐다면 핵심은 "그 코킹이 누구 것이냐"예요. 위 판단과 관리규약 문언으로 다투세요.');
+ $('#verdict').innerHTML=`<div class="lv">위치 ${st.loc} · ${esc(LOC[st.loc].n)}</div><h3>${h}</h3><div>${lv}</div><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+ $('#vbasis').innerHTML=`<h3>근거</h3>${basis.map(b=>`<span class="tag">${esc(b)}</span>`).join('')}<p class="small" style="margin-top:8px">판단은 일반적인 경향이에요. 실제 결론은 관리규약 문언, 시공 경위, 감정 결과에 따라 달라져요. <a href="#library">라이브러리에서 원문 보기</a></p>`;
+ CASE.loc=st.loc;}
+
+/* ---------- 반박 ---------- */
+const RB=[
+['"그 코킹은 당신 집 창이니 당신이 고쳐야지."','그 코킹이 창호의 일부인지 외벽 방수의 일부인지부터 확인해 봅시다. 외벽 바깥쪽 면은 법적으로 공용부분이에요.','대법원 2011다12163(외벽 바깥쪽 면=공용부분). 집합건물법 제3조. 단, 관리규약이 창호를 전유로 정했다면 범위를 문언으로 다퉈야 해요.','관리규약에 창 전유 조항이 있으면 단정하지 말고 문언 확인을 요구하세요.'],
+['"당신 집 때문에 우리 집에 물이 샌다. 수리비 물어내라."','원인이 확인되면 책임질 부분은 지겠습니다. 다만 원인부터 같이 확인합시다. 관리사무소 입회로 누수 탐지를 하거나 감정을 받읍시다.','민법 제750조(청구하는 쪽이 원인·인과관계 입증). 집합건물법 제6조(원인 미특정 시 공용부분 흠으로 추정).','"제 잘못입니다" 같은 인정 표현은 피하세요. 녹음·문자가 나중에 자백처럼 쓰여요.'],
+['"관리규약에 세대가 부담한다고 돼 있다."','그 조항을 문서로 보여 주세요. 정확히 어느 부분을 정한 것인지 보고, 법령에 맞는지도 확인하겠습니다.','관리규약은 법령 아래의 자치규약이고 법령 위반 부분은 효력 없음(서울시 관리규약 준칙 유의사항). 공동주택관리법 제18조.','규약에 분명히 세대 부담으로 적혀 있고 법령과 충돌하지 않으면 그 조항은 유효할 수 있어요.'],
+['"관리사무소도 세대 간 문제라고 했다."','관리사무소 안내는 법적 판단이 아닙니다. 공용부분 여부에 대한 관리주체의 공식 입장을 서면으로 받겠습니다.','법령 위계: 법률 > 시행령 > 준칙 > 관리규약 > 관리사무소 안내. 공용부분 관리책임은 관리주체(수원지법 2025가합11544).','관리사무소와 감정적으로 부딪히지 말고 서면 요청·회신으로 기록을 남기세요.'],
+['"우리가 업체 불러서 당신 창 코킹을 뜯고 다시 하겠다."','공용부분이거나 우리 세대 시설일 수 있으니 관리주체 동의와 우리 동의 없이 손대면 안 됩니다. 손대면 법적 조치를 하겠습니다.','형법 제366조 재물손괴(춘천지법 2023노265, 외벽 훼손 유죄). 집합건물법 제15조(공용부분 변경은 결의). 공동주택관리법 시행령 제19조(관리주체 동의 기준).','반대로 나도 상대 쪽 코킹이나 외벽을 직접 손대면 같은 위험이 있어요.'],
+['"고소하겠다 / 경찰 부르겠다."','누수 책임은 민사 문제라 대화나 조정으로 풀자고 제안하겠습니다. 필요하면 분쟁조정위원회에서 정리합시다.','누수 배상 다툼 자체는 범죄가 아니에요. 공동주택관리법 제71조 분쟁조정, 서울시 이웃분쟁조정센터 등.','상대가 실제로 고소하면 진술 전에 변호사 상담을 받으세요.'],
+['"점검하게 집에 들어가게 해 달라 / 절대 못 들어온다."','필요한 범위라면 일정을 정해 관리사무소 입회 아래 점검합시다.','집합건물법 제5조 제3항(보존·개량에 필요한 범위의 사용 청구). 동의 없는 출입은 형법 제319조 주거침입.','거절만 반복하면 원인 조사 방해로 보일 수 있으니 조건을 걸어 응하는 편이 유리해요.']];
+$('#rbList').innerHTML=RB.map(([a,b,c,d],i)=>`<details class="rb"${i?'':' open'}><summary>${esc(a)}</summary><div class="bd"><div class="small">이렇게 답해요</div><div class="say">${esc(b)}</div><div class="small">근거</div><p style="margin:4px 0 8px">${esc(c)}</p><div class="care">주의: ${esc(d)}</div></div></details>`).join('');
+$('#careList').innerHTML=['외벽·상대 창호의 코킹을 직접 뜯거나 덧바르지 않기(재물손괴 위험).','상대 집·발코니에 허락 없이 들어가지 않기(주거침입).','단지 게시판·단톡방에 상대 실명·호수를 드러내 비난하지 않기(명예훼손·모욕).','원인이 확인되기 전 수리비를 내거나 "책임지겠다"는 각서·문자 남기지 않기.','대화는 녹음해도 되지만(내가 참여한 대화), 몰래 설치한 장치로 남의 대화를 녹음하는 것은 불법이에요.','관리사무소·상대에게 보내는 요청은 서면(문자·내용증명)으로 남기기.'].map(x=>`<li>${esc(x)}</li>`).join('');
+
+/* ---------- 사건 기록 저장 ---------- */
+let CASE={},EV=[],db=null,uid=null,saveT=0;
+const LS='myLawyer.v1';
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(_){return{}}}
+function lsSet(){try{localStorage.setItem(LS,JSON.stringify({c:CASE,e:EV}))}catch(_){}}
+function fillCase(){document.querySelectorAll('[data-f]').forEach(el=>{if(document.activeElement!==el&&CASE[el.dataset.f]!=null)el.value=CASE[el.dataset.f]})}
+function saveCase(){lsSet();clearTimeout(saveT);saveT=setTimeout(async()=>{if(!db)return;try{await db.doc(`data/users/${uid}/case`).set({...CASE,ts:Date.now()});$('#saveState').textContent='내 계정에 비공개로 저장됨 · '+new Date().toLocaleTimeString('ko-KR')}catch(e){$('#saveState').textContent='계정 저장 실패, 이 브라우저에만 저장됨'}},700)}
+document.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{CASE[el.dataset.f]=el.value;saveCase()}));
+function renderTL(){const l=[...EV].sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('#tl').innerHTML=l.map(e=>`<div class="ti"><div class="d">${esc(e.date||'날짜 미상')}</div><div><span class="t">${esc(e.type)}</span>${esc(e.desc)}<div class="small">${esc(e.where||'')}</div></div><button type="button" data-del="${esc(e.id)}" aria-label="삭제">삭제</button></div>`).join('')||'<p class="small">아직 기록이 없어요.</p>'}
+$('#e_add').addEventListener('click',async()=>{const d=$('#e_desc').value.trim();if(!d){$('#e_desc').focus();return}const e={id:'ev'+Date.now(),date:$('#e_date').value,type:$('#e_type').value,desc:d,where:$('#e_where').value.trim()};EV.push(e);renderTL();lsSet();$('#e_desc').value='';$('#e_where').value='';if(db)try{await db.doc(`data/users/${uid}/${e.id}`).set(e)}catch(_){}});
+$('#tl').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;EV=EV.filter(x=>x.id!==id);renderTL();lsSet();if(db)try{await db.doc(`data/users/${uid}/${id}`).delete()}catch(_){}});
+(function(){const L=lsGet();CASE=L.c||{};EV=L.e||[];fillCase();renderTL()})();
+(async()=>{const tm=setTimeout(()=>{if(!db)$('#saveState').textContent='이 브라우저에만 저장돼요(계정 저장 연결 안 됨)'},10000);
+ try{const d=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!d||!u){clearTimeout(tm);$('#saveState').textContent='이 브라우저에만 저장돼요';return}
+  uid=await u.id();if(!uid){clearTimeout(tm);$('#saveState').textContent='로그인하면 계정에 저장돼요. 지금은 이 브라우저에만 저장돼요';return}
+  const snap=await d.collection(`data/users/${uid}`).get();clearTimeout(tm);db=d;
+  let c=null,ev=[],qa=[];snap.docs.forEach(s=>{if(s.id==='case')c=s.data();else if(s.id.startsWith('ev'))ev.push(s.data());else if(s.id.startsWith('qa'))qa.push(s.data())});
+  if(c){CASE={...c};delete CASE.ts}if(ev.length||c){EV=ev}else if(Object.keys(CASE).length||EV.length){/* 처음 계정 연결: 브라우저 기록을 올림 */saveCase();for(const e of EV)try{await d.doc(`data/users/${uid}/${e.id}`).set(e)}catch(_){}}
+  if(qa.length){QA=qa.sort((a,b)=>b.ts-a.ts)}else if(QA.length){for(const r of QA)try{await d.doc(`data/users/${uid}/${r.id}`).set(r)}catch(_){}}applyDef();fillCase();renderTL();renderSteps();renderCaseCard();renderHist();lsSet();$('#saveState').textContent='내 계정에 비공개로 저장돼요(본인만 볼 수 있어요)';
+ }catch(e){clearTimeout(tm);$('#saveState').textContent='이 브라우저에만 저장돼요'}})();
+
+/* ---------- 서면 초안 ---------- */
+const V=(k,d)=>CASE[k]&&CASE[k].trim()?CASE[k].trim():d;
+const today=()=>{const d=new Date();return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
+const DOCS={
+'관리사무소 보수 요청서':()=>`[공용부분 보수 및 원인 조사 요청서]
+
+수신: ${V('apt','○○아파트').split(/\s/)[0]} 관리사무소장 / 입주자대표회의 회장
+발신: ${V('apt','○○동 ○○○호')} 입주자
+날짜: ${today()}
+
+1. 요청 취지
+본인 세대와 ${V('other','인접 세대')} 사이에 외벽 실리콘 코킹 부위의 누수 책임을 두고 분쟁이 있습니다. 해당 부위가 공용부분(외벽)에 해당하는지에 대한 관리주체의 공식 의견과, 누수 원인 조사를 서면으로 요청합니다.
+
+2. 경위
+${V('facts','(사실관계를 시간 순서로 적으세요)')}
+
+3. 요청 사항
+가. 문제 부위(${(LOC[CASE.loc]||LOC.A).n})가 공용부분인지 전유부분인지에 대한 관리주체의 서면 의견
+나. 관리주체 입회 하의 누수 원인 조사(필요 시 전문 업체 탐지)
+다. 해당 부위 관련 관리규약 조항, 과거 외벽 보수·코킹 공사 기록(장기수선계획 포함) 사본
+라. 공용부분으로 확인될 경우 관리주체에 의한 보수
+
+4. 참고
+- 집합건물의 외벽 바깥쪽 면은 공용부분입니다(대법원 2011. 4. 28. 선고 2011다12163 판결).
+- 건물의 설치·보존상 흠의 위치가 불분명하면 공용부분에 있는 것으로 추정됩니다(집합건물법 제6조).
+
+${today()}  요청인 ${V('apt','')} (서명)
+
+회신은 서면(문자 또는 문서)으로 ○○일까지 부탁드립니다.`,
+'상대 세대 회신(내용증명)':()=>`[통지서]
+
+수신: ${V('other','○○동 ○○○호')} 귀하
+발신: ${V('apt','○○동 ○○○호')}
+날짜: ${today()}
+제목: 누수 책임 주장에 대한 회신
+
+1. 귀하께서 ${V('claim','본인 세대의 외벽 코킹 하자로 누수가 발생하였다며 수리비를 요구')}하신 데 대하여 회신합니다.
+
+2. 본인은 누수 피해에 대해 안타깝게 생각하며, 원인 규명에 협조할 의사가 있습니다. 다만 현재까지 누수 원인이 본인 세대의 전유부분에 있다는 객관적 근거가 제시되지 않았습니다. 손해배상을 구하는 측에서 원인과 인과관계를 입증하여야 하며(민법 제750조), 흠의 위치가 불분명한 경우 공용부분에 있는 것으로 추정됩니다(집합건물의 소유 및 관리에 관한 법률 제6조).
+
+3. 문제 부위는 건물 외벽과 접하는 부분으로 공용부분에 해당할 가능성이 있어, 본인은 관리주체에 공식 의견과 원인 조사를 요청하였습니다(${today()}).
+
+4. 이에 아래와 같이 제안합니다.
+ 가. 관리주체 입회 하에 전문 업체의 누수 탐지를 공동으로 실시
+ 나. 그 결과에 따라 책임 범위를 협의하고, 합의가 어려우면 공동주택관리 분쟁조정위원회 또는 이웃분쟁조정센터의 조정을 이용
+
+5. 원인 확인 전 본인 세대 시설이나 외벽에 무단으로 손을 대는 일은 삼가 주시기 바랍니다.
+
+${today()}  발신인 ${V('apt','')} (서명)`,
+'분쟁조정 신청 요지':()=>`[공동주택관리 분쟁조정 신청 요지]
+
+신청인: ${V('apt','○○아파트 ○○동 ○○○호')}
+피신청인: ${V('other','○○동 ○○○호')} / (필요 시) 입주자대표회의
+단지 규모: ${V('units','○○')}세대 → ${Number(CASE.units)>=500?'500세대 이상: 국토교통부 중앙 공동주택관리 분쟁조정위원회(namc.molit.go.kr) 대상 여부 확인':'500세대 미만: 시·군·구 지방 공동주택관리 분쟁조정위원회'}
+
+1. 분쟁의 요지
+외벽 실리콘 코킹 부위(${(LOC[CASE.loc]||LOC.A).n})에서 비롯된 것으로 의심되는 누수에 대하여, 해당 부위가 공용부분인지 및 보수·배상 책임 주체가 누구인지에 관한 분쟁.
+
+2. 경위
+${V('facts','(사실관계)')}
+
+3. 신청 취지
+가. 해당 부위가 공용부분임을 전제로 관리주체가 원인 조사 및 보수를 실시할 것
+나. 원인이 특정되기 전 신청인에게 배상 책임을 묻지 않을 것
+${CASE.goal?'다. '+CASE.goal:''}
+
+4. 근거
+- 집합건물법 제3조, 제6조, 제10조
+- 대법원 2011. 4. 28. 선고 2011다12163 판결(외벽 바깥쪽 면 공용부분)
+- 수원지방법원 2025가합11544 판결(외벽 누수와 입주자대표회의 책임)
+- 공동주택관리법 제71조(공용부분 유지·보수 분쟁조정)
+
+5. 첨부 증거 목록
+${EV.length?[...EV].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map((e,i)=>`${i+1}. ${e.date||'날짜 미상'} ${e.type} - ${e.desc}`).join('\n'):'(증거·타임라인에 기록을 추가하면 여기에 자동으로 들어가요)'}
+
+※ 하자담보책임(시공사 하자) 문제는 이 위원회가 아니라 하자심사·분쟁조정위원회(adc.go.kr) 대상입니다.`};
+let dk=Object.keys(DOCS)[0];
+$('#dk').innerHTML=Object.keys(DOCS).map(k=>`<button type="button" data-d="${esc(k)}">${esc(k)}</button>`).join('');
+function renderDoc(){document.querySelectorAll('#dk button').forEach(b=>b.classList.toggle('on',b.dataset.d===dk));$('#docOut').textContent=DOCS[dk]()}
+$('#dk').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){dk=b.dataset.d;renderDoc()}});
+$('#docCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#docOut').textContent);$('#docMsg').textContent='복사했어요'}catch(_){$('#docMsg').textContent='복사가 막혔어요. 글을 길게 눌러 직접 선택해 주세요'}});
+
+
+
+/* ---------- 내 사건 대시보드 ---------- */
+const ISS=[
+['외벽(외부 콘크리트)과 그 균열·코킹은 전유부분이다.','외벽 콘크리트는 공용부분이고, 공용부분의 유지·보수와 안전관리는 관리주체의 법정 업무예요.','집합건물법 제3조 · 대법원 2011다12163(외벽 바깥쪽 면=공용부분) · 공동주택관리법 제63조 제1항 제1호',90],
+['창틀과 외벽 사이 코킹은 샷시(창호)의 일부라 세대 책임이다.','준공 원형 샷시와 외벽의 접합부 코킹은 외벽 방수 기능을 하는 부분이라고 맞서요. 관리규약 별표가 이 부분을 어떻게 정했는지 서면으로 받아야 해요.','대법원 2011다12163 ↔ 서울고법 2016나2030355(관리규약상 발코니 창=전유). 관리규약 별표 문구가 결정적',55],
+['준공 후 5년이 지나서 이제 개인 책임이다.','5년은 시공사에 하자보수를 요구할 수 있는 담보책임기간일 뿐이에요. 기간이 지나도 공용부분은 공용부분이고, 관리주체가 수선유지비·장기수선충당금으로 보수해요.','공동주택관리법 제37조(하자담보) · 제63조 제1항 제1호(관리주체 업무)',85],
+['관리규약에 동의했으니 따라야 한다.','관리규약은 법령 아래의 자치규약이라, 법령에 어긋나는 부분은 효력이 없어요. 어느 조항인지 서면으로 보여 달라고 요구하세요.','공동주택관리법 제18조 · 서울시 관리규약 준칙 유의사항(법령 위반 부분 무효). 단, 법령과 충돌하지 않는 명확한 조항이면 유효할 수 있음',65],
+['세대가 직접 로프 작업 업체를 불러 고쳐라.','25층 외벽 고소작업은 옥상 출입과 안전 통제 권한이 있는 관리주체가 발주할 일이에요. 개인이 무보험 업체에 맡기면 사고 시 민사 책임 위험이 커요.','공동주택관리법 제63조 제1항(관리주체는 필요한 범위에서 공용부분 사용) · 민법 제757조(도급·지시에 중대한 과실이 있으면 도급인 책임)',80],
+['24층 누수는 25층 코킹 때문이다.','원인은 아직 특정되지 않았어요. 최상층이라 옥상 방수층, 파라펫 균열, 옥상 우수관 쪽 원인도 가능해요. 원인 불명이면 공용부분 흠으로 추정돼요.','집합건물법 제6조(흠의 공용부분 추정) · 민법 제750조(청구하는 쪽이 인과관계 입증)',75]];
+$('#issList').innerHTML=ISS.map(([a,b,c,n])=>`<div class="iss"><div class="them">"${esc(a)}"</div><p style="margin:6px 0">${esc(b)}</p><div class="str"><span>내 주장 강도</span><span class="bg"><i style="width:${n}%"></i></span><span>${n>=80?'강함':n>=65?'중간 이상':'다툼 있음'}</span></div><div class="small">${esc(c)}</div></div>`).join('');
+const STEPS=['내시경으로 코킹 균열·들뜸 촬영','관리사무소에 통보문 발송(문자·공식 민원 앱, 사진 첨부)','관리규약 별표(전유·공용 범위) 해당 조항 서면 회신 요구','관리사무소 주체로 보험 가입 업체 보수 + 옥상·파라펫·우수관 점검','구청 공동주택관리과 질의 / 국민신문고 민원','공동주택관리 분쟁조정위원회 조정 신청','(최후) 변호사 상담·소송 검토 — 대한법률구조공단 ☎132'];
+function renderSteps(){const done=new Set(String(CASE.steps??'0').split(',').filter(x=>x!=='').map(Number));const now=STEPS.findIndex((_,i)=>!done.has(i));
+ $('#steps').innerHTML=STEPS.map((t,i)=>`<li class="${done.has(i)?'done':''}${i===now?' now':''}"><input type="checkbox" id="st${i}" data-s="${i}" ${done.has(i)?'checked':''} aria-label="${esc(t)}"><span>${esc(t)}</span></li>`).join('')}
+$('#steps').addEventListener('change',e=>{const c=e.target.closest('[data-s]');if(!c)return;const done=new Set(String(CASE.steps??'0').split(',').filter(x=>x!=='').map(Number));c.checked?done.add(+c.dataset.s):done.delete(+c.dataset.s);CASE.steps=[...done].sort((a,b)=>a-b).join(',');saveCase();renderSteps()});
+const NOTICE=`관리소장님, 25층 ○○○호 세대주입니다.
+24층(아랫집) 누수와 관련하여, 내시경으로 확인한 사진과 함께 관리주체의 조치를 공식 요청드립니다.
+
+1. 현황(첨부 내시경 사진 2매)
+- 준공 당시 기존 샷시와 외부 콘크리트 벽체가 맞닿는 외벽 실리콘(코킹)이 노후로 갈라지고 들뜬 상태입니다.
+- 입주 후 샷시를 개별 교체하거나 외벽을 임의로 개조한 사실이 없는 준공 원형 상태입니다.
+
+2. 관리주체 보수를 요청하는 근거
+- 외벽 콘크리트와 그 바깥쪽 면은 공용부분입니다(집합건물법 제3조, 대법원 2011. 4. 28. 선고 2011다12163 판결). 해당 코킹은 외벽과의 접합부로서 외벽 방수 기능을 하는 부분입니다.
+- 공용부분의 유지·보수 및 안전관리는 관리주체의 업무입니다(공동주택관리법 제63조 제1항 제1호).
+- 준공 후 5년 경과는 시공사에 대한 하자담보책임기간이 끝났다는 의미일 뿐, 공용부분이 전유부분으로 바뀌는 것이 아닙니다.
+- 세대주가 배상·수리 책임을 지려면 고의·과실이 있어야 하는데(민법 제750조), 준공 원형 상태의 노후에는 세대주 귀책이 없습니다.
+- 최상층 특성상 누수 원인이 옥상 방수층, 파라펫 균열, 옥상 우수관 쪽일 가능성도 있습니다. 원인이 불분명하면 그 흠은 공용부분에 있는 것으로 추정됩니다(집합건물법 제6조).
+
+3. 발주 주체와 안전
+- 25층 외벽 로프 작업은 옥상 출입과 고소작업 안전을 통제하는 관리주체가 발주할 사안으로, 세대주가 업체를 선정·발주하는 주체가 아님을 분명히 합니다.
+- 산재·근재보험을 갖추지 않은 업체에 맡겼다가 사고가 나면 발주자에게 민사 책임 문제가 생길 수 있어, 개인 발주는 응할 수 없습니다.
+
+4. 요청 사항
+가. 산재·근재보험과 안전장비를 갖춘 정식 업체를 관리주체가 선정하여 외벽 코킹 보수와 옥상·파라펫·우수관 점검을 우선 진행해 주십시오.
+나. 24층 피해 확산을 막기 위해 시공을 먼저 하고 비용 부담은 추후 협의하는 방식에 동의합니다. 다만 이는 제가 비용 부담이나 발주 주체임을 인정하는 것이 아니며, 비용 귀속은 관리규약과 법령에 따라 별도로 정하겠습니다.
+다. 세대 책임이라는 입장을 유지하신다면, 관리규약 별표(전유·공용부분 범위) 중 해당 조항을 서면으로 회신해 주십시오.
+
+회신이 없거나 조치가 늦어지면 관할 구청 공동주택관리과 질의와 민원으로 책임 소재를 확인하겠습니다. 조치 지연으로 24층 피해가 커지는 부분은 관리주체가 책임을 검토하셔야 함을 미리 말씀드립니다.
+
+빠른 확인과 서면 회신 부탁드립니다.
+첨부: 외벽 코킹 노후·탈락 부위 내시경 사진 2매`;
+$('#notice').textContent=NOTICE;
+$('#noticeCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(NOTICE);$('#noticeMsg').textContent='복사했어요'}catch(_){$('#noticeMsg').textContent='복사가 막혔어요. 글을 길게 눌러 선택해 주세요'}});
+const DEF={apt:'○○아파트 ○○동 25층(최상층) ○○○호',other:'24층 세대 / 관리사무소',role:'상대가 나에게 책임을 묻는 중',facts:'24층에 누수 발생. 원인으로 25층 창틀 바깥쪽 외벽 실리콘 코킹 탈락이 지목됨(100% 원인은 아님). 내시경 촬영 결과 준공 원형 샷시와 외부 콘크리트가 맞닿는 모서리 코킹이 갈라지고 들뜸. 관리사무소는 외부 콘크리트·코킹이 전유부분이고, 준공 5년이 지나 개인 책임이며, 관리규약에 동의되어 있다며 세대가 직접 로프 작업 업체를 부르라고 함.',claim:'외벽 코킹은 전유부분, 5년 경과로 개인 책임, 관리규약에 동의함 → 세대가 직접 업체 발주',goal:'관리사무소 주체로 보험 가입 업체가 외벽 코킹 보수와 옥상 점검을 하고, 나는 발주·비용 책임이 없음을 확인'};
+function applyDef(){let ch=0;for(const k in DEF)if(!CASE[k]){CASE[k]=DEF[k];ch=1}if(ch){fillCase()}}
+
+/* ---------- AI 변호인(홈) ---------- */
+const TOP=['전세·보증금','층간소음','누수·하자','교통사고','임금·해고','환불·소비자','명예훼손·모욕','상속','빌려준 돈','중고거래 사기'];
+$('#quick').innerHTML=TOP.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const a=$('#ask');a.value=`[${b.textContent}] `+a.value.replace(/^\[[^\]]*\]\s*/,'');a.focus()}});
+$('#mine').addEventListener('change',()=>{if($('#mine').checked)$('#web').checked=false});$('#web').addEventListener('change',()=>{if($('#web').checked)$('#mine').checked=false});
+let QA=[];const HIST=[];let ctl=null,sample=null;
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(_){}if(!sample){$('#send').disabled=true;$('#aiMsg').innerHTML='이 GitHub 페이지에서는 AI 답변이 동작하지 않아요. <a style="color:#fff" href="https://claude.ai/artifact/FYsYvNA6jBdntQC5daqvoS" target="_blank" rel="noopener">Claude 앱에서 열기</a>'}else{try{const l=await sample.limits();if(!l.webSearch){$('#web').checked=false;$('#web').disabled=true}}catch(_){}}})();
+function libText(){return LIB.map(x=>`- [${x.c}] ${x.t}: ${x.s}`).join('\n')}
+function sys(web){return `당신은 한국 대형 로펌(김앤장·태평양급)의 부동산·집합건물 분쟁 전문 변호사처럼 검토 의견을 쓰는 법률 리서치 보조입니다. 의뢰인은 아파트 25층(최상층) 세대로, 24층 누수와 관련해 외벽·창틀 코킹의 책임을 두고 관리사무소와 다투고 있습니다.
+규칙: 1) 한국 법과 법령 위계(법률>시행령>시도 준칙>관리규약>관리사무소 안내)로 따진다. 2) 의뢰인에게 가장 강한 논리와 함께 불리한 점, 의뢰인 자신의 위험도 밝힌다. 3) 아래 라이브러리의 조문·판례를 우선 인용하고, 없는 판례 번호는 지어내지 말고 "원문 확인 필요"라고 쓴다. 확실하지 않으면 "이 부분은 확실하지 않습니다"라고 쓴다. 4) 형식: ■결론 ■법리 ■근거 ■상대 예상 반박과 재반박 ■나의 위험 ■다음 행동. 평이한 한국어. 5) 마지막 줄: "이 답은 법률 정보이며, 소송·고소·합의 전에는 변호사 또는 대한법률구조공단(132) 확인을 권합니다."
+라이브러리:
+${libText()}`}
+function gsys(web){return `당신은 한국 대형 로펌(김앤장·태평양급) 송무 변호사처럼 생활 법률 분쟁에 대한 검토 의견을 쓰는 법률 리서치 보조입니다. 질문 분야를 스스로 판단한다(임대차, 층간소음, 누수·하자, 교통사고, 근로·임금, 소비자, 명예훼손·모욕, 상속, 금전거래, 사기 등).
+규칙: 1) 관련 법률 조문을 먼저 짚고 법령 위계를 따진다. 2) 판례는 ${web?'웹에서 확인한 것만 법원·선고일·사건번호와 함께 인용하고 출처를 밝힌다':'확실한 대법원 판례만 인용하고, 확실하지 않으면 사건번호 없이 "원문 확인 필요"라고 쓴다'}. 판례를 지어내지 않는다. 3) 질문자에게 가장 유리한 논리와 함께 불리한 점, 질문자 자신의 민·형사 위험도 밝힌다. 4) 형식: ■결론(2~3문장) ■관련 법령 ■판례 ■상대 예상 반박과 재반박 ■나의 위험 ■다음 행동(무료 절차·기관 우선: 분쟁조정위원회, 대한법률구조공단 132, 소비자상담 1372, 고용노동부 1350, 주택임대차분쟁조정위원회 등). 확실하지 않으면 "이 부분은 확실하지 않습니다"라고 쓴다. 사실관계가 부족하면 결론을 가정과 함께 말하고, 결론을 바꿀 사실 한두 가지를 끝에 묻는다. 5) 마지막 줄: "이 답은 법률 정보이며, 소송·고소·합의 전에는 변호사 또는 대한법률구조공단(132) 확인을 권합니다."`}
+function caseText(){const f=[['내 집',CASE.apt],['상대',CASE.other],['처지',CASE.role],['코킹 위치',(LOC[st.loc]||{}).n],['사실관계',CASE.facts],['상대 주장',CASE.claim],['관리규약 조항',CASE.rule],['원하는 결과',CASE.goal]].filter(x=>x[1]).map(x=>`${x[0]}: ${x[1]}`).join('\n');
+ const ev=EV.length?'\n증거 목록:\n'+EV.map(e=>`- ${e.date} ${e.type} ${e.desc}`).join('\n'):'';return f+ev}
+function msgEl(who,txt){const d=document.createElement('div');d.className='m'+(who==='me'?' me':'');const w=document.createElement('div');w.className='who';w.textContent=who==='me'?'나':'AI 변호인';const p=document.createElement('pre');p.textContent=txt;d.append(w,p);return {d,p}}
+function srcEl(list){const s=document.createElement('div');s.className='srcs';const h=document.createElement('div');h.className='who';h.textContent='출처';s.append(h);(list||[]).forEach(x=>{if(!/^https?:\/\//.test(x.url||''))return;const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=x.title||x.url;s.append(a)});return s}
+async function saveQA(r){QA.unshift(r);try{localStorage.setItem(LS+'.qa',JSON.stringify(QA.slice(0,200)))}catch(_){}renderHist();if(db)try{await db.doc(`data/users/${uid}/${r.id}`).set(r)}catch(_){}}
+$('#send').addEventListener('click',async()=>{const q=$('#ask').value.trim();if(!q||!sample)return;const mine=$('#mine').checked,web=$('#web').checked&&!$('#web').disabled&&!mine;
+ const me=msgEl('me',q),out=msgEl('ai','검토 중…');$('#chat').prepend(me.d);me.d.after(out.d);$('#ask').value='';$('#send').disabled=true;$('#stop').hidden=false;$('#aiMsg').textContent=web?'판례를 찾는 중이라 조금 걸려요':'';ctl=new AbortController();
+ const user=mine?`[의뢰인 사건 기록]\n${caseText()}\n\n[질문]\n${q}`:q;
+ const msgs=[...HIST.slice(-4),{role:'user',content:(mine?sys(false):gsys(web))+'\n\n'+user}];
+ try{const r=await sample(msgs,{modelTier:'default',cache:false,signal:ctl.signal,webSearch:web||undefined,onText:({text})=>{out.p.textContent=text}});
+  out.p.textContent=r.text;HIST.push({role:'user',content:q},{role:'assistant',content:r.text});const src=(r.sources||[]).filter(x=>/^https?:\/\//.test(x.url||'')).slice(0,8).map(x=>({url:x.url,title:x.title||''}));
+  if(src.length)out.d.append(srcEl(src));$('#aiMsg').textContent='';
+  saveQA({id:'qa'+Date.now(),ts:Date.now(),q,a:r.text,src,mine})
+ }catch(e){out.p.textContent=e&&e.text?e.text:'';$('#aiMsg').textContent=e&&e.code==='rate_limited'?'잠시 후 다시 시도해 주세요(사용량 제한).':e&&e.code==='not_granted'?'AI 사용 허용이 필요해요.':e&&e.name==='AbortError'?'중지했어요.':'답을 받지 못했어요. 다시 시도해 주세요.'}
+ finally{$('#send').disabled=false;$('#stop').hidden=true;ctl=null}});
+$('#stop').addEventListener('click',()=>ctl&&ctl.abort());
+$('#ask').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('#send').click()});
+const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function renderHist(){const q=$('#hq').value.trim();const l=QA.filter(x=>!q||(x.q+x.a).includes(q));
+ $('#histList').innerHTML=l.map(x=>`<details data-id="${esc(x.id)}"><summary>${esc(x.q.slice(0,80))} <span class="small">· ${fmt(x.ts)}${x.mine?' · 내 사건':''}</span></summary><div class="bd"><pre>${esc(x.a)}</pre>${(x.src||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="display:block;font-size:14px">${esc(s.title||s.url)}</a>`).join('')}<button type="button" data-delqa="${esc(x.id)}" style="margin-top:10px">삭제</button></div></details>`).join('')||'<p class="small">아직 상담 기록이 없어요.</p>';
+ $('#recent').innerHTML=QA.slice(0,5).map(x=>`<a href="#history" data-open="${esc(x.id)}">${esc(x.q.slice(0,46))}<br><small>${fmt(x.ts)}</small></a>`).join('')||'<p class="small">홈에서 질문하면 여기에 쌓여요.</p>'}
+$('#hq').addEventListener('input',renderHist);
+$('#histList').addEventListener('click',async e=>{const b=e.target.closest('[data-delqa]');if(!b)return;const id=b.dataset.delqa;QA=QA.filter(x=>x.id!==id);try{localStorage.setItem(LS+'.qa',JSON.stringify(QA))}catch(_){}renderHist();if(db)try{await db.doc(`data/users/${uid}/${id}`).delete()}catch(_){}});
+$('#recent').addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a)setTimeout(()=>{const d=document.querySelector(`#histList [data-id="${a.dataset.open}"]`);if(d){d.open=true;d.scrollIntoView({block:'start'})}},50)});
+try{QA=JSON.parse(localStorage.getItem(LS+'.qa')||'[]')}catch(_){QA=[]}
+function renderCaseCard(){const done=new Set(String(CASE.steps??'0').split(',').filter(x=>x!=='').map(Number));const now=STEPS.findIndex((_,i)=>!done.has(i));const n=done.size;
+ $('#caseCard').innerHTML=`<span class="k">대표 사건</span><h3 style="margin:10px 0 4px">25층 외벽 코킹 · 24층 누수</h3><div class="small">상대: 관리사무소 · 쟁점: 공용부분 여부, 발주 주체</div><div class="prog"><i style="width:${Math.round(n/STEPS.length*100)}%"></i></div><div class="small">${n}/${STEPS.length}단계 완료</div><p style="margin:8px 0 0"><b>다음 할 일</b> ${esc(now<0?'모든 단계 완료':STEPS[now])}</p><p style="margin:8px 0 0;color:var(--acc);font-weight:700">사건 대시보드 열기 →</p>`}
+
+applyDef();renderSteps();renderCaseCard();renderHist();renderLib();judge();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
