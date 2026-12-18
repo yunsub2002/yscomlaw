@@ -1,0 +1,56 @@
+name: 법률 대리인 답변
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      question:
+        description: '질문 (예: 전세 보증금을 안 돌려줘요. 어떻게 해야 하나요?)'
+        required: true
+      mycase:
+        description: '내 외벽 코킹 사건 기록을 반영할까요'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  models: read
+
+concurrency:
+  group: lawyer
+  cancel-in-progress: false
+
+jobs:
+  answer:
+    # 저장소 주인이 남긴 질문에만 답해요 (공개 저장소라 남이 쓴 글로 한도가 닳지 않게)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' && github.event.sender.login == github.repository_owner) ||
+      (github.event_name == 'issue_comment' && github.event.sender.login == github.repository_owner && !github.event.issue.pull_request)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 판례 찾고 답변 쓰기
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LAW_OC: ${{ secrets.LAW_OC }}
+          LAW_MODEL: ${{ vars.LAW_MODEL || 'openai/gpt-4.1' }}
+          QUESTION: ${{ github.event.inputs.question }}
+          MYCASE: ${{ github.event.inputs.mycase }}
+        run: python lawyer_bot/answer.py
+      - name: 상담 기록 저장
+        run: |
+          git config user.name "lawyer-bot"
+          git config user.email "lawyer-bot@users.noreply.github.com"
+          git add data/qa.json
+          git diff --cached --quiet && exit 0
+          git commit -m "상담 기록 추가"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
